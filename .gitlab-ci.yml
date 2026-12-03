@@ -1,0 +1,10 @@
+stages:
+  - build
+
+my_first_job:
+  stage: build
+  tags:
+    - docker
+  script:
+    - echo "Это задание выполняется на раннере!"
+    - uname -a
