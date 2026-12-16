@@ -1,0 +1,29 @@
+build_app:
+  script:
+    - echo "Building application..."
+    - echo "Done"
+
+run_unit_test:
+  before_script:
+    - echo "Prepare test_data"
+  script:
+    - echo "running unit tests"
+  after_script:
+    - echo "Cleaning up temporary data"
+
+run_lint_test:
+  script:
+    - echo "Running lint tests"
+
+build_image:
+  script:
+    - echo "Building image"
+    - echo "Taging image"
+
+push_image:
+  script:
+    - echo "Pushing image"
+
+deploy_staging:
+  script:
+    - echo "Deploy staging server"
