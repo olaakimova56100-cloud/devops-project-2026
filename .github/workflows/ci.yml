@@ -1,9 +1,11 @@
 name: CI Pipeline
 
-on: [push]
+on:
+  push:
+    branches: [ main ]
 
 jobs:
-  build:
+  build_app:
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
@@ -12,27 +14,45 @@ jobs:
           echo "Building application..."
           echo "Done"
 
-  test:
-    needs: build
+  run_unit_test:
+    needs: build_app
     runs-on: self-hosted
     steps:
+      - name: Prepare test data
+        run: echo "Prepare test_data"
       - name: Run unit tests
         run: echo "running unit tests"
-      - name: Run lint tests
-        run: echo "Running lint tests"
+      - name: Clean up
+        run: echo "Cleaning up temporary data"
 
-  package:
-    needs: test
+  run_lint_test:
+    needs: build_app
     runs-on: self-hosted
     steps:
-      - name: Build image
-        run: echo "Building image"
+      - name: Run lint tests
+        run: |
+          echo "Running lint tests"
+          some_command
+
+  build_image:
+    needs: [run_unit_test, run_lint_test]
+    runs-on: self-hosted
+    steps:
+      - name: Build and tag image
+        run: |
+          echo "Building image"
+          echo "Taging image"
+
+  push_image:
+    needs: build_image
+    runs-on: self-hosted
+    steps:
       - name: Push image
         run: echo "Pushing image"
 
-  deploy:
-    needs: package
+  deploy_staging:
+    needs: push_image
     runs-on: self-hosted
     steps:
-      - name: Deploy staging server
+      - name: Deploy to staging
         run: echo "Deploy staging server"
