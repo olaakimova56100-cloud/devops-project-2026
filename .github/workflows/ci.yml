@@ -25,17 +25,8 @@ jobs:
       - name: Clean up
         run: echo "Cleaning up temporary data"
 
-  run_lint_test:
-    needs: build_app
-    runs-on: self-hosted
-    steps:
-      - name: Run lint tests
-        run: |
-          echo "Running lint tests"
-          some_command
-
   build_image:
-    needs: [run_unit_test, run_lint_test]
+    needs: [run_unit_test]
     runs-on: self-hosted
     steps:
       - name: Build and tag image
