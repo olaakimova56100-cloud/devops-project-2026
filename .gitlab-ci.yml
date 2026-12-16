@@ -1,9 +1,13 @@
 build_app:
+  tags:
+    - docker
   script:
     - echo "Building application..."
     - echo "Done"
 
 run_unit_test:
+  tags:
+    - docker
   before_script:
     - echo "Prepare test_data"
   script:
@@ -12,18 +16,26 @@ run_unit_test:
     - echo "Cleaning up temporary data"
 
 run_lint_test:
+  tags:
+    - docker
   script:
     - echo "Running lint tests"
 
 build_image:
+  tags:
+    - docker
   script:
     - echo "Building image"
     - echo "Taging image"
 
 push_image:
+  tags:
+    - docker
   script:
     - echo "Pushing image"
 
 deploy_staging:
+  tags:
+    - docker
   script:
     - echo "Deploy staging server"
