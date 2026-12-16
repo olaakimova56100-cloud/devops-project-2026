@@ -3,7 +3,7 @@ stages:
   - testing
   - packaging
   - deploy
-  
+
 build_app:
   stage: build
   tags:
