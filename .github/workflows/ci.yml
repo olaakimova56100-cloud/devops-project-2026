@@ -1,0 +1,38 @@
+name: CI Pipeline
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application
+        run: |
+          echo "Building application..."
+          echo "Done"
+
+  test:
+    needs: build
+    runs-on: self-hosted
+    steps:
+      - name: Run unit tests
+        run: echo "running unit tests"
+      - name: Run lint tests
+        run: echo "Running lint tests"
+
+  package:
+    needs: test
+    runs-on: self-hosted
+    steps:
+      - name: Build image
+        run: echo "Building image"
+      - name: Push image
+        run: echo "Pushing image"
+
+  deploy:
+    needs: package
+    runs-on: self-hosted
+    steps:
+      - name: Deploy staging server
+        run: echo "Deploy staging server"
