@@ -1,4 +1,11 @@
+stages:
+  - build
+  - testing
+  - packaging
+  - deploy
+  
 build_app:
+  stage: build
   tags:
     - docker
   script:
@@ -6,6 +13,7 @@ build_app:
     - echo "Done"
 
 run_unit_test:
+  stage: testing
   tags:
     - docker
   before_script:
@@ -16,12 +24,14 @@ run_unit_test:
     - echo "Cleaning up temporary data"
 
 run_lint_test:
+  stage: testing
   tags:
     - docker
   script:
     - echo "Running lint tests"
 
 build_image:
+  stage: packaging
   tags:
     - docker
   script:
@@ -29,12 +39,14 @@ build_image:
     - echo "Taging image"
 
 push_image:
+  stage: packaging
   tags:
     - docker
   script:
     - echo "Pushing image"
 
 deploy_staging:
+  stage: deploy
   tags:
     - docker
   script:
